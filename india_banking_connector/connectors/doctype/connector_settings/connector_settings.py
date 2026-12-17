@@ -33,9 +33,7 @@ class ConnectorSettings(Document):
 			if frappe.get_meta(connector).has_field("bulk_transaction"):
 				connector_filter.update({"bulk_transaction": payload.bulk_transaction})
 
-			frappe.log_error("get_connector Filter", f"doctype={connector} | filter={connector_filter}")
 			connector_doc = frappe.get_doc(connector, connector_filter)
-			frappe.log_error("get_connector Resolved", f"connector={connector_doc.name} | bulk_transaction={connector_doc.bulk_transaction}")
 			connector_doc.bulk_transaction = payload.bulk_transaction
 			connector_doc.doc = doc
 			connector_doc.payment_doc = payload

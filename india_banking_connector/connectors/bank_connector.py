@@ -47,7 +47,6 @@ class BankConnector(Document):
 			},
 			"name",
 		)
-		frappe.log_error("validate_duplicate_connector", f"existing={existing}")
 		if existing:
 			mode = "Bulk Transaction" if self.bulk_transaction else "Single Payment"
 			link = frappe.utils.get_link_to_form(self.doctype, existing)
